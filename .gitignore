@@ -1,0 +1,19 @@
+# Secrets: never commit these.
+*.pem
+*.key
+.npmrc
+.env.*
+!.env.example
+infra/server.env
+
+# Installed packages and build output
+node_modules/
+.venv/
+dist/
+__pycache__/
+
+# Run output
+logs/
+*.log
+*.jsonl
+*.zip

@@ -1,0 +1,22 @@
+{
+  "name": "LMS",
+  "short_name": "LMS",
+  "description": "Education Simplified",
+  "theme_color": "#475569",
+  "background_color": "#ffffff",
+  "icons": [
+    {
+      "src": "https://blackdart-document-dev.s3.ap-south-1.amazonaws.com/208e1705-57ce-4a6f-8cf4-cb68bd3d8499/0868ff8f-918b-4a46-b364-da53a070937e/media/brand-identity/clinic.jpg",
+      "sizes": "192x192",
+      "type": "image/png"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "id": "LMS",
+  "categories": [
+    "AI",
+    "AI Builder",
+    "Low Code"
+  ]
+}

@@ -1,0 +1,250 @@
+@import "./variables.css";
+@import "./responsive.css";
+@import "./other.css";
+@import "tailwindcss";
+
+/* ============================================
+   TAILWIND V4 THEME CONFIGURATION
+   Maps CSS variables to Tailwind utility classes
+============================================ */
+@theme {
+  /* Colors - Brand */
+  --color-brand: var(--color-brand-primary); /* Generates: bg-brand, text-brand */
+  --color-brand-primary: var(--color-brand-primary); /* Generates: bg-brand-primary */
+  --color-brand-accent: var(--color-brand-accent); /* Generates: bg-brand-accent */
+  --color-accent: var(--color-brand-accent); /* Generates: bg-accent (alias) */
+
+  /* Colors - Surface */
+  --color-surface: var(--color-surface-base);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-overlay: var(--color-surface-overlay);
+  --color-surface-inverse: var(--color-surface-inverse);
+  --color-surface-muted: var(--color-surface-muted);
+
+  /* Colors - Content/Text */
+  --color-content: var(--color-content-primary);
+  --color-content-secondary: var(--color-content-secondary);
+  --color-content-muted: var(--color-content-muted);
+  --color-content-inverse: var(--color-content-inverse);
+
+  /* Colors - Border */
+  --color-border: var(--color-border-default);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-strong: var(--color-border-strong);
+
+  /* Colors - Status (with smart fallback: brand colors → defaults) */
+  --color-success: var(--color-brand-success, var(--default-status-success));
+  --color-warning: var(--color-brand-warning, var(--default-status-warning));
+  --color-error: var(--color-brand-error, var(--default-status-error));
+  --color-info: var(--default-status-info); /* No brand.info in .design.bdc */
+
+  /* Colors - Foreground variants */
+  --color-foreground: var(--color-content-primary);
+  --color-background: var(--color-surface-base);
+  --color-card: var(--color-surface-elevated);
+  --color-muted: var(--color-surface-muted);
+  --color-muted-foreground: var(--color-content-muted);
+  --color-success-foreground: #ffffff;
+  --color-warning-foreground: #ffffff;
+  --color-error-foreground: #ffffff;
+  --color-info-foreground: #ffffff;
+
+  /* Border Radius */
+  --radius-none: var(--radius-none);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-2xl: var(--radius-2xl);
+  --radius-full: var(--radius-full);
+
+  /* Typography - Font Families */
+  --font-family-sans: var(--font-family-primary); /* Generates: font-sans */
+  --font-family-mono: var(--font-family-mono); /* Generates: font-mono */
+  --font-primary: var(--font-family-primary); /* Generates: font-primary (Inter) */
+  --font-display: var(--font-family-display); /* Generates: font-display (Space Grotesk) */
+
+  /* Typography - Font Sizes (CRITICAL - enables custom 1.25 ratio scale) */
+  --font-size-xs: var(--font-size-xs);
+  --font-size-sm: var(--font-size-sm);
+  --font-size-base: var(--font-size-base);
+  --font-size-lg: var(--font-size-lg);
+  --font-size-xl: var(--font-size-xl);
+  --font-size-2xl: var(--font-size-2xl);
+  --font-size-3xl: var(--font-size-3xl);
+  --font-size-4xl: var(--font-size-4xl);
+  --font-size-5xl: var(--font-size-5xl);
+  --font-size-6xl: var(--font-size-6xl);
+
+  /* Typography - Line Heights (Generic) */
+  --line-height-none: var(--line-height-none);
+  --line-height-tight: var(--line-height-tight);
+  --line-height-snug: var(--line-height-snug);
+  --line-height-normal: var(--line-height-normal);
+  --line-height-relaxed: var(--line-height-relaxed);
+
+  /* Typography - Line Heights (Role-specific) */
+  --line-height-display: var(--line-height-display);
+  --line-height-heading: var(--line-height-heading);
+  --line-height-body: var(--line-height-body);
+  --line-height-caption: var(--line-height-caption);
+
+  /* Typography - Letter Spacing */
+  --letter-spacing-tight: var(--letter-spacing-tight);
+  --letter-spacing-normal: var(--letter-spacing-normal);
+  --letter-spacing-wide: var(--letter-spacing-wide);
+
+  /* Typography - Font Weights */
+  --font-weight-normal: var(--font-weight-normal);
+  --font-weight-medium: var(--font-weight-medium);
+  --font-weight-semibold: var(--font-weight-semibold);
+  --font-weight-bold: var(--font-weight-bold);
+
+  /* Shadows */
+  --shadow-none: var(--shadow-none);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+
+  /* Animations */
+  --animate-accordion-down: accordion-down 0.2s ease-out;
+  --animate-accordion-up: accordion-up 0.2s ease-out;
+  --animate-progress-indeterminate: progress-indeterminate 1.5s infinite;
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-pulse-slow: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+
+  /* Extra old CSS */
+  --color-brand-success: var(--color-brand-success, var(--default-status-success));
+  --color-brand-warning: var(--color-brand-warning, var(--default-status-warning));
+  --color-brand-error: var(--color-brand-error, var(--default-status-error));
+  --color-brand-info: var(--default-status-info); /* No brand.info in .design.bdc */
+  --color-status-success: var(--color-brand-success, var(--default-status-success));
+  --color-status-warning: var(--color-brand-warning, var(--default-status-warning));
+  --color-status-error: var(--color-brand-error, var(--default-status-error));
+  --color-status-info: var(--default-status-info); /* No brand.info in .design.bdc */
+}
+
+/* ============================================
+   SCROLLBAR STYLES
+============================================ */
+/* For Firefox */
+body {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-color) rgba(0, 0, 0, 0);
+  /* Global Font Application */
+  font-family: var(--font-family-primary);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-content-primary);
+  background-color: var(--color-surface-base);
+}
+
+/* For Chrome/Safari/Edge */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 100px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-color);
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(13, 13, 13, 0.94);
+}
+
+/* ============================================
+   CUSTOM KEYFRAME ANIMATIONS
+============================================ */
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+@keyframes progress-indeterminate {
+  0% {
+    transform: translateX(-100%);
+    width: 30%;
+  }
+  50% {
+    width: 60%;
+  }
+  100% {
+    transform: translateX(350%);
+    width: 30%;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Utility classes for animations */
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+.pause-animation {
+  animation-play-state: paused;
+}
+
+.delay-75 {
+  animation-delay: 75ms;
+}
+
+.delay-150 {
+  animation-delay: 150ms;
+}

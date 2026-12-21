@@ -1,0 +1,3 @@
+# Private keys and the server's address stay on this machine.
+*.pem
+server.env

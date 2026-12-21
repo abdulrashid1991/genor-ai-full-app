@@ -1,0 +1,14 @@
+/* Live mission: storm effects */
+@keyframes storm-flash {
+  0%, 92%, 100% { opacity: 0; }
+  94% { opacity: 0.35; }
+  96% { opacity: 0.05; }
+  97% { opacity: 0.25; }
+}
+.storm-overlay {
+  background: radial-gradient(ellipse at 30% 20%, rgba(196, 181, 253, 0.6), transparent 60%);
+  animation: storm-flash 4s infinite;
+}
+.storm-banner {
+  background-image: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.04) 0 8px, transparent 8px 16px);
+}

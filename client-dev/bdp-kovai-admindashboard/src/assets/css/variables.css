@@ -1,0 +1,119 @@
+:root {
+  /* ============================================
+     DEFAULT STATUS COLORS (Generic Fallbacks)
+     Used when .design.bdc doesn't define brand status colors
+  ============================================ */
+  --default-status-success: #10b981; /* Emerald green - universal success */
+  --default-status-warning: #f59e0b; /* Amber - standard warning */
+  --default-status-error: #ef4444; /* Red - clear error state */
+  --default-status-info: #3b82f6; /* Blue - informational */
+
+  /* ============================================
+     BRAND COLORS
+     From .design.bdc 
+  ============================================ */
+  --color-brand-primary: #475569;
+  --color-brand-accent: #10b981;
+  --color-brand-success: #059669;
+  --color-brand-warning: #d97706;
+  --color-brand-error: #dc2626;
+
+  /* ============================================
+     SURFACE / BACKGROUND COLORS
+  ============================================ */
+  --color-surface-base: #ffffff;
+  --color-surface-elevated: #f9fafb;
+  --color-surface-overlay: #f3f4f6;
+  --color-surface-inverse: #111827;
+  --color-surface-muted: #f3f4f6;
+
+  /* ============================================
+     CONTENT / TEXT COLORS
+     CONTRAST-FIXED: Using darker colors for proper readability
+     NOTE: .design.bdc has text.secondary=#047857, text.muted=#6EE7B7 (too light)
+     We intentionally use darker colors here for WCAG AA/AAA compliance
+  ============================================ */
+  --color-content-primary: #111827;
+  --color-content-secondary: #4b5563;
+  --color-content-muted: #9ca3af;
+  --color-content-inverse: #f9fafb;
+
+  /* ============================================
+     BORDER COLORS
+  ============================================ */
+  --color-border-default: #e5e7eb;
+  --color-border-subtle: #f3f4f6;
+  --color-border-strong: #d1d5db;
+
+  /* ============================================
+     TYPOGRAPHY
+  ============================================ */
+
+  /* Font Families */
+  --font-family-primary: Work Sans, system-ui, sans-serif;
+  --font-family-display: Space Grotesk, system-ui, sans-serif;
+  --font-family-mono: Fira Code, monospace;
+
+  /* Font Sizes - 1.15 scale ratio */
+  --font-size-xs: 0.76rem;
+  --font-size-sm: 0.87rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.15rem;
+  --font-size-xl: 1.32rem;
+  --font-size-2xl: 1.52rem;
+  --font-size-3xl: 1.75rem;
+  --font-size-4xl: 2.01rem;
+  --font-size-5xl: 2.31rem;
+  --font-size-6xl: 2.66rem;
+
+  /* Line Heights - Generic scale */
+  --line-height-none: 1;
+  --line-height-tight: 1.2;
+  --line-height-snug: 1.5;
+  --line-height-normal: 1.7;
+  --line-height-relaxed: 2;
+
+  /* Line Heights - Role-specific (optional) */
+  --line-height-display: 1.2;
+  --line-height-heading: 1.4;
+  --line-height-body: 1.7;
+  --line-height-caption: 1.5;
+
+  /* Letter Spacing */
+  --letter-spacing-tight: -0.01em;
+  --letter-spacing-normal: 0;
+  --letter-spacing-wide: 0.03em;
+
+  /* Font Weights */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* ============================================
+     BORDER RADIUS
+     From .design.bdc theme.radius (base: 8px)
+  ============================================ */
+  --radius-none: 0;
+  --radius-sm: 0.13rem;
+  --radius-md: 0.25rem;
+  --radius-base: 0.5rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+  --radius-full: 9999px;
+
+  /* ============================================
+     SHADOWS
+     From .design.bdc theme.shadow (depth: none)
+  ============================================ */
+  --shadow-none: none;
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+
+  /* ============================================
+     UTILITIES
+  ============================================ */
+  --scrollbar-color: rgba(13, 13, 13, 0.63);
+}

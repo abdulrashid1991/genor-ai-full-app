@@ -1,0 +1,46 @@
+{
+  "name": "bdp-kovai-application-service",
+  "version": "1.0.0",
+  "description": "KovaiDelivery application service: drones, delivery orders, missions, rule engines and the drone watch audit.",
+  "author": "Genorai",
+  "scripts": {
+    "health-check": "node dist/helpers/HealthCheck.js",
+    "create-tables": "npm run build-ts && node dist/bdp-kovai-data/repository/pg_init/CreateTable.js",
+    "create-default-rules": "npm run build-ts && node dist/bdp-kovai-data/repository/pg_init/CreateDefaultRules.js",
+    "reset-default-rules": "npm run build-ts && node dist/bdp-kovai-data/repository/pg_init/CreateDefaultRules.js --reset",
+    "start": "npm run build && npm run watch",
+    "build": "npm run build-ts && npm run tslint && echo 'Build Success'",
+    "build-ts": "tsc",
+    "tslint": "tslint -c tslint.json -p tsconfig.json",
+    "watch-ts": "tsc -w",
+    "serve": "nodemon --inspect=127.0.0.1:9011 dist/Server.js",
+    "watch": "concurrently -k -p \"[{name}]\" -n \"TypeScript,Node\" -c \"yellow.bold,cyan.bold,green.bold\" \"npm run watch-ts\" \"npm run serve\"",
+    "update-version": "ts-node src/helpers/Version.ts",
+    "bdf-update": "ts-node node_modules/@bd-framework/bdf-core/lib/helpers/bdf-update.helper.js next"
+  },
+  "dependencies": {
+    "@bd-framework/bdf-ai-core": "^4.0.173",
+    "@bd-framework/bdf-core": "^4.0.83",
+    "@bd-framework/bdf-data": "^4.0.59",
+    "@bd-framework/bdf-server": "^4.0.46",
+    "dotenv": "^17.4.2",
+    "lodash": "^4.17.21",
+    "moment": "^2.30.1",
+    "reflect-metadata": "^0.2.2",
+    "type-graphql": "^2.0.0-rc.1",
+    "typeorm": "^0.3.20"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/lodash": "^4.17.4",
+    "@types/node": "^20.12.7",
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.1.0",
+    "ts-node": "^10.0.0",
+    "tslint": "^6.1.2",
+    "typescript": "^5.4.5"
+  },
+  "prettier": {
+    "printWidth": 240
+  }
+}

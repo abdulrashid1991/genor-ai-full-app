@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KovaiDelivery: how to run it</title>
+<style>
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1c2430; --muted:#5b6675; --line:#dfe3e8; --brand:#3f4a5f; --accent:#2f8f5b; --code:#eef1f4; --warn:#b4610a; --warnbg:#fdf3e4; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#12161c; --card:#1a2029; --text:#e6e9ee; --muted:#9aa5b4; --line:#2c3441; --brand:#8fa0bd; --accent:#5cc48c; --code:#232b36; --warn:#f0b35e; --warnbg:#2c2416; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+  h1 { font-size: 30px; margin: 0 0 6px; }
+  .lead { color: var(--muted); margin: 0 0 24px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 20px 22px; margin-bottom: 16px; }
+  h2 { font-size: 19px; margin: 0 0 12px; display: flex; align-items: center; gap: 10px; }
+  h2 .n { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--brand); color: var(--card); font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+  h3 { font-size: 16px; margin: 18px 0 6px; }
+  p { margin: 0 0 10px; }
+  ul, ol { margin: 0 0 10px; padding-left: 22px; }
+  li { margin-bottom: 4px; }
+  code { background: var(--code); border-radius: 4px; padding: 1px 6px; font: 14px ui-monospace, Consolas, Menlo, monospace; }
+  pre { background: var(--code); border-radius: 8px; padding: 12px 14px; margin: 0 0 12px; overflow-x: auto; }
+  pre code { background: none; padding: 0; font-size: 15px; }
+  .tablewrap { overflow-x: auto; margin: 0 0 12px; }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; }
+  a { color: var(--accent); }
+  .open { display: inline-block; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; padding: 10px 16px; border-radius: 8px; margin: 2px 0 12px; }
+  .note { background: var(--warnbg); border-left: 3px solid var(--warn); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 0 0 10px; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 20px; }
+  .steps div { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+  .steps b { display: block; }
+  .steps span { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>KovaiDelivery: how to run it</h1>
+  <p class="lead">A drone delivery mission control: a Python simulator, a TypeScript backend that makes every decision, and a dashboard to set up a mission and watch it fly. How it is built and why is in <code>ARCHITECTURE.md</code>.</p>
+
+  <div class="steps">
+    <div><b>1. Unzip</b><span>Open a bash shell in the folder</span></div>
+    <div><b>2. ./setup.sh</b><span>Once, a few minutes</span></div>
+    <div><b>3. ./start.sh</b><span>Prints the address to open</span></div>
+    <div><b>4. Run a mission</b><span>Clear, drones, deliveries, start</span></div>
+  </div>
+
+  <section>
+    <h2><span class="n">1</span>What you need</h2>
+    <div class="tablewrap"><table>
+      <tr><th>Needed</th><th>Version</th><th>Check with</th></tr>
+      <tr><td>Node.js</td><td>20 or newer</td><td><code>node -v</code></td></tr>
+      <tr><td>Python</td><td>3.10 or newer</td><td><code>python --version</code></td></tr>
+      <tr><td>A bash shell</td><td colspan="2">Git Bash on Windows; the built-in terminal on macOS and Linux</td></tr>
+      <tr><td>Network access to the project's PostgreSQL database</td><td colspan="2">Setup checks this</td></tr>
+    </table></div>
+    <p>Ports 8100, 4000 and 5173 must be free.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">2</span>Set up (once)</h2>
+    <p>Unzip, open a bash shell in the unzipped folder, and run:</p>
+    <pre><code>./setup.sh</code></pre>
+    <p>It checks Node and Python, creates the simulator's Python environment, installs the dashboard's packages, checks the backend, and checks that the database answers. It can be run again at any time; it only does what is still missing.</p>
+    <p>It ends with <code>Setup finished. Next: ./start.sh</code>. If it stops, the last line says what to fix.</p>
+    <p>Only for a new, empty database: <code>./setup.sh --init-db</code> also creates the tables and loads the default rules. The database that comes with the zip already has both.</p>
+    <p>The script first checks everything it needs: Node.js 20 or newer with npm, Python 3.10 or newer with its venv and pip modules, curl, the three project folders, the backend's packages, and internet access to npm and PyPI when something is still to install. If anything is missing it lists each item with how to install it on your system, and stops without installing or changing anything. To run only this check: <code>./setup.sh --check</code>.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">3</span>Start</h2>
+    <pre><code>./start.sh</code></pre>
+    <p>It starts the three parts, waits until each one answers, and prints the addresses. Then open the dashboard:</p>
+    <a class="open" href="http://localhost:5173/kovai/admindashboard/">Open the dashboard</a>
+    <div class="tablewrap"><table>
+      <tr><th>What</th><th>Address</th></tr>
+      <tr><td>Dashboard</td><td><a href="http://localhost:5173/kovai/admindashboard/">http://localhost:5173/kovai/admindashboard/</a></td></tr>
+      <tr><td>Backend GraphQL</td><td><a href="http://localhost:4000/kovai/graphql">http://localhost:4000/kovai/graphql</a></td></tr>
+      <tr><td>Backend REST</td><td><code>http://localhost:4000/kovai/1.0.0/simulation</code></td></tr>
+      <tr><td>Simulator API docs</td><td><a href="http://127.0.0.1:8100/docs">http://127.0.0.1:8100/docs</a></td></tr>
+    </table></div>
+    <p>Keep the window open. Press <code>Ctrl+C</code> to stop all three. Logs are in the <code>logs</code> folder.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">4</span>Run a mission</h2>
+    <p>The <b>Setup</b> page has four steps, top to bottom.</p>
+
+    <h3>Step 1: Clear old data</h3>
+    <p>If drones and orders are left from an earlier mission, steps 2 to 4 are locked. Click <b>Clear old data</b>, then <b>Yes, clear everything</b>. This removes the drones, the orders and the flight records of earlier missions. The list of past missions and their scores is kept.</p>
+
+    <h3>Step 2: Drones</h3>
+    <p>Start the fleet one of two ways, then add single drones by hand if you like.</p>
+    <ul>
+      <li><b>Import</b>: the simulator's own fleet. Pick <code>full</code> for 100 drones.</li>
+      <li><b>Generate</b>: say how many Speedster, Standard and Heavy drones you want.</li>
+      <li><b>Add a drone</b>: one drone with your own capacity, speed and battery use.</li>
+    </ul>
+    <div class="tablewrap"><table>
+      <tr><th>Model</th><th>Carries</th><th>Speed</th><th>Battery used per unit flown</th></tr>
+      <tr><td>Speedster</td><td>2 kg</td><td>3</td><td>2%</td></tr>
+      <tr><td>Standard</td><td>5 kg</td><td>2</td><td>3%</td></tr>
+      <tr><td>Heavy</td><td>10 kg</td><td>1</td><td>5%</td></tr>
+    </table></div>
+
+    <h3>Step 3: Deliveries</h3>
+    <ul>
+      <li><b>Import</b>: the simulator's own orders. Pick <code>full</code> for 200 orders.</li>
+      <li><b>Generate with the LLM</b>: Claude Sonnet writes the orders. Set how many, the heaviest, the farthest, the last tick an order may arrive, and optionally what they should be like, for example "mostly medical for hospitals". Twenty orders take about three seconds. If the model cannot be reached, random orders are created instead and the page says so.</li>
+      <li><b>Add an order</b>: one order of your own: description, category, mass, destination and the tick it arrives.</li>
+    </ul>
+
+    <h3>Step 4: Start run</h3>
+    <p>Give the mission a name, a seed and the maximum number of ticks, then click <b>Start run</b>. It flies every drone and order from steps 2 and 3.</p>
+    <p>The <b>seed</b> fixes the weather. The same seed with the same drones and orders gives the same run, so two runs can be compared fairly.</p>
+
+    <h3>A good first run</h3>
+    <ol>
+      <li>Clear old data.</li>
+      <li>Import drones, dataset <code>full</code>.</li>
+      <li>Import orders, dataset <code>full</code>.</li>
+      <li>Start run with seed <code>42</code>.</li>
+    </ol>
+    <p>On this data our own measurement was 146 of 200 orders delivered and no crashes, with 63 drones parked at the end of one-way trips. The organisers' baseline on the same seed delivers 84 with 16 crashes.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">5</span>Watch it: the Live mission page</h2>
+    <ul>
+      <li><b>Play / Pause</b> runs the clock; <b>Step</b> advances one tick; the numbers 1 to 40 set ticks per second. The &quot;now&quot; figure beside them is the speed really reached: each tick waits for the backend's answer, so busy ticks run slower than the speed you chose, and the figure turns amber when it falls well short.</li>
+      <li><b>Tiles</b> across the top: tick, deliveries, service level, crashes, distance, battery used and the efficiency score.</li>
+      <li><b>Map</b>: the hub in the centre. Deliveries still to make are drawn in one colour with a shape per category: cross for Medical, triangle for Urgent, diamond for Express, hollow square for Fragile, dot for Standard. One that is on a drone turns blue. Delivered and rejected orders are not drawn. A solid line is a drone's route to its next delivery, a dashed line its flight home. A purple drone icon in a circle is a drone parked after a one-way trip.</li>
+      <li><b>Rejected orders</b>: the orders refused at intake, each with its mass, destination and the reason. Closed by default; the title shows the count.</li>
+      <li><b>Event feed</b>: what happened each tick, including every time drone watch changed or stopped a drone's action, with the rule that caused it.</li>
+      <li><b>Drones</b>: one icon per drone. Colour is its status, the bar is its battery, a ring means it is flying. <b>Parked</b> drones have finished a one-way trip: they delivered an order too far to return from and stay there. Click a status in the legend to show only those drones.</li>
+      <li><b>Weather banner</b>: clear, windy or stormy. A storm is forced somewhere between tick 100 and 150.</li>
+    </ul>
+    <p>The mission runs to its maximum tick. When every order is delivered or rejected and every drone is home or parked, a warning says nothing is left to do; the clock keeps running until you press Pause.</p>
+    <p>Rejected orders, Event feed and Drones open and close from their titles.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">6</span>The other pages</h2>
+    <ul>
+      <li><b>Rules</b>: the order rules (score per category, what each drone model can carry and reach, how orders are grouped into one trip) and the drone rules (the pre-flight and in-flight safety checks). Change a number, start a new mission, and compare. The <code>ONE_WAY_TRIPS</code> rule decides whether drones may be sent to orders they cannot return from; its threshold caps how many drones may be parked.</li>
+      <li><b>Missions</b>: every past run with its scores. <b>Open live</b> reopens one that is still running.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">7</span>If something goes wrong</h2>
+    <div class="tablewrap"><table>
+      <tr><th>What you see</th><th>What to do</th></tr>
+      <tr><td><code>Port ... is already in use</code></td><td>Close the program using it, or an earlier <code>./start.sh</code>. Or use other ports:<br><code>KOVAI_SIM_PORT=8101 KOVAI_API_PORT=4001 KOVAI_WEB_PORT=5174 ./start.sh</code></td></tr>
+      <tr><td><code>the database ... did not answer</code></td><td>The database is not reachable from this network. Check the <code>DB_</code> values in <code>server-dev/bdp-kovai-application-service/.env.dev</code>.</td></tr>
+      <tr><td><code>npm could not install the backend's packages</code></td><td>The backend's framework packages are private and come inside the zip. Unzip again, keeping <code>server-dev/bdp-kovai-application-service/node_modules</code>.</td></tr>
+      <tr><td>A part stops while starting</td><td><code>start.sh</code> prints the last lines of its log. The full logs are in <code>logs</code>.</td></tr>
+      <tr><td>A running mission says it no longer exists</td><td>The backend or simulator was restarted. A mission in flight is held in memory. Start a new one.</td></tr>
+      <tr><td>Deliveries stop near 62 instead of about 146</td><td>The database still has the earlier rules. In <code>server-dev/bdp-kovai-application-service</code> run <code>ENV=dev npm run reset-default-rules</code>, then start a new mission.</td></tr>
+      <tr><td>Generate with the LLM gives random orders</td><td>The AWS Bedrock keys in <code>.env.dev</code> are missing or not valid. Everything else works without them.</td></tr>
+    </table></div>
+    <div class="note">The database is shared by everyone using this zip. <b>Clear old data</b> clears it for all of them.</div>
+  </section>
+</main>
+</body>
+</html>
